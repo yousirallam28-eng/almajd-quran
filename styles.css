@@ -619,8 +619,8 @@ body.theme-dark .reciter-chip-label { color: rgba(239, 230, 208, .65); }
 }
 .page-arrow:hover { background: var(--green-800); color: var(--gold-200); }
 .page-arrow:disabled { opacity: .32; cursor: default; }
-.page-arrow-prev { inset-inline-end: 6px; }
-.page-arrow-next { inset-inline-start: 6px; }
+.page-arrow-prev { inset-inline-start: 6px; }
+.page-arrow-next { inset-inline-end: 6px; }
 
 /* ---------- المشغل ---------- */
 .player {
@@ -968,4 +968,14 @@ body { overflow-x: hidden; }
   .jump-form { flex: 1; justify-content: center; }
   .jump-form input { width: 44px; }
   .meta-btn { padding: 2px 4px; }
+}
+
+
+/* شريط أدوات الهاتف: زر انتقال واحد بدل المربع */
+.jump-open { display: none; }
+@media (max-width: 860px) {
+  .jump-form { display: none; }
+  .jump-open { display: grid; }
+  .mushaf-bar-left { width: 100%; justify-content: space-between; margin-inline-start: 0; gap: 6px; }
+  .mushaf-meta { order: 3; width: 100%; justify-content: center; }
 }

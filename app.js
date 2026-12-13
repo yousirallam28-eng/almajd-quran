@@ -821,6 +821,7 @@ function bindChrome() {
 
   el('backToReciters').addEventListener('click', () => { location.hash = '#/reciters'; });
   el('reciterChip').addEventListener('click', openReciterPicker);
+  el('jumpBtn').addEventListener('click', openJumpDialog);
   el('prevJuz').addEventListener('click', () => goJuz(-1));
   el('nextJuz').addEventListener('click', () => goJuz(1));
   el('jumpForm').addEventListener('submit', (e) => {
@@ -886,6 +887,30 @@ function goJuz(delta) {
   state.follow = false;
   goToAyah(j.first, { play: player.playing });
   toast(`الجزء ${toAr(target)} — صفحة ${toAr(j.page)}`);
+}
+
+function openJumpDialog() {
+  const body = document.createElement('div');
+  body.innerHTML = `
+    <p class="modal-note">اكتب رقم الصفحة (١–٦٠٤) أو رقم الجزء (١–٣٠).</p>
+    <div class="field-row">
+      <select id="dlgType" aria-label="نوع الانتقال">
+        <option value="page">صفحة</option>
+        <option value="juz">جزء</option>
+      </select>
+      <input id="dlgNum" type="number" min="1" inputmode="numeric" placeholder="الرقم" aria-label="الرقم">
+      <button class="btn btn-gold" id="dlgGo" type="button">انتقال</button>
+    </div>`;
+  openModal('انتقال سريع', body);
+  const go = () => {
+    const t = body.querySelector('#dlgType').value;
+    const n = body.querySelector('#dlgNum').value;
+    closeModal();
+    goJump(t, n);
+  };
+  body.querySelector('#dlgGo').addEventListener('click', go);
+  body.querySelector('#dlgNum').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  setTimeout(() => body.querySelector('#dlgNum').focus(), 60);
 }
 
 function goJump(type, value) {

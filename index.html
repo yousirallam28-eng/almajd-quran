@@ -7,7 +7,7 @@
 <title>المصحف الإلكتروني — القرآن الكريم بأصوات كبار القراء</title>
 <meta name="description" content="مصحف إلكتروني بالرسم العثماني، مع تلاوات كبار القراء، والتنقل بين الصفحات والسور والأجزاء، والتزامن بين الصوت والآيات.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -122,11 +122,14 @@
       </div>
 
       <div class="mushaf-bar-left">
-        <button class="icon-btn juz-step" type="button" id="prevJuz" aria-label="الجزء السابق" title="الجزء السابق">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 6l-5 6 5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6l-5 6 5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
         <button class="icon-btn juz-step" type="button" id="nextJuz" aria-label="الجزء التالي" title="الجزء التالي">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 6l-5 6 5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6l-5 6 5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn juz-step" type="button" id="prevJuz" aria-label="الجزء السابق" title="الجزء السابق">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn jump-open" type="button" id="jumpBtn" aria-label="انتقال إلى صفحة أو جزء" title="انتقال">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v10m0 0l-3.6-3.6M12 14l3.6-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
         <form class="jump-form" id="jumpForm" autocomplete="off">
           <select id="jumpType" aria-label="نوع الانتقال">
@@ -163,11 +166,11 @@
         </div>
       </div>
 
-      <button class="page-arrow page-arrow-prev" id="prevPage" type="button" aria-label="الصفحة السابقة" title="الصفحة السابقة (→)">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <button class="page-arrow page-arrow-next" id="nextPage" type="button" aria-label="الصفحة التالية" title="الصفحة التالية (←)">
+      <button class="page-arrow page-arrow-prev" id="prevPage" type="button" aria-label="الصفحة السابقة" title="الصفحة السابقة">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="page-arrow page-arrow-next" id="nextPage" type="button" aria-label="الصفحة التالية" title="الصفحة التالية">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
 
@@ -266,6 +269,6 @@
   </symbol>
 </svg>
 
-<script src="app.js" type="module"></script>
+<script src="app.js?v=4" type="module"></script>
 </body>
 </html>
