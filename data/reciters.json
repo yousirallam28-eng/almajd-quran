@@ -129,7 +129,8 @@
     "short": "محمد أيوب",
     "style": "تلاوة مرتلة",
     "base": "https://everyayah.com/data/Muhammad_Ayyoub_128kbps/",
-    "surahs": "all"
+    "surahs": "all",
+    "photo": "assets/reciters/ayyoub.jpg"
   },
   {
     "id": "qatami",
