@@ -46,7 +46,7 @@ const data = {
   surahs: null, juzs: null, meta: null, surahNames: null,
   pages: null, ayahs: null,
   ayahKey: null, ayahPage: null, ayahJuz: null, ayahHizb: null,
-  ayahNum: null, ayahText: null, ayahSurah: null,
+  ayahNum: null, ayahInSurah: null, ayahText: null, ayahSurah: null,
   pageFirstAyah: null,
 };
 
@@ -150,6 +150,7 @@ async function loadQuranData() {
   data.ayahJuz = new Uint8Array(n);
   data.ayahHizb = new Uint16Array(n);
   data.ayahNum = new Uint16Array(n);
+  data.ayahInSurah = new Uint16Array(n);
   data.ayahText = new Array(n);
   data.ayahSurah = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
@@ -160,7 +161,9 @@ async function loadQuranData() {
     data.ayahHizb[i] = row[3];
     data.ayahNum[i] = row[5 - 1] !== undefined ? row[4] : row[4];
     data.ayahText[i] = row[6];
-    data.ayahSurah[i] = parseInt(row[0], 10);
+    const parts = row[0].split(':');
+    data.ayahSurah[i] = parseInt(parts[0], 10);
+    data.ayahInSurah[i] = parseInt(parts[1], 10);
   }
   data.pageFirstAyah = new Uint16Array(605);
   for (const page of pages) {
@@ -362,6 +365,8 @@ function updateMeta() {
   els.metaPage.textContent = toAr(page);
   els.metaJuz.textContent = toAr(juz);
   els.metaHizb.textContent = `الحزب ${toAr(hizb)}`;
+  if (el('prevJuz')) el('prevJuz').disabled = juz <= 1;
+  if (el('nextJuz')) el('nextJuz').disabled = juz >= 30;
   els.paperSurah.textContent = `سورة ${surah.name}`;
   els.paperPage.textContent = toAr(page);
   els.paperJuz.textContent = `الجزء ${toAr(juz)}`;
@@ -377,7 +382,7 @@ function updateNow() {
   const i = state.ayah;
   const s = data.ayahSurah[i];
   const name = data.surahs[s - 1].name;
-  els.nowLabel.textContent = `سورة ${name} — الآية ${toAr(data.ayahNum[i])}`;
+  els.nowLabel.textContent = `سورة ${name} — الآية ${toAr(data.ayahInSurah[i])}`;
   els.nowAyah.textContent = data.ayahText[i];
 }
 
@@ -490,7 +495,7 @@ const appApi = {
 
 function labelOf(idx) {
   const s = data.ayahSurah[idx];
-  return `الآية ${toAr(data.ayahNum[idx])} من ${data.surahs[s - 1].name}`;
+  return `الآية ${toAr(data.ayahInSurah[idx])} من ${data.surahs[s - 1].name}`;
 }
 
 function isSurahAvailable(reciter, s) {
@@ -566,7 +571,7 @@ function openRangeDialog(from) {
     <p class="modal-note">اختر آخر آية في المقطع، وسيكرر المشغل من <b>${labelOf(from)}</b> إلى آخر آية تختارها.</p>
     <div class="field-row">
       <label for="rangeTo">آخر آية (رقمها في السورة)</label>
-      <input id="rangeTo" type="number" min="1" value="${data.ayahNum[from]}" inputmode="numeric">
+      <input id="rangeTo" type="number" min="1" value="${data.ayahInSurah[from]}" inputmode="numeric">
     </div>
     <div class="field-row">
       <button class="btn btn-gold" id="rangeApply" type="button">تفعيل التكرار</button>
@@ -816,6 +821,14 @@ function bindChrome() {
 
   el('backToReciters').addEventListener('click', () => { location.hash = '#/reciters'; });
   el('reciterChip').addEventListener('click', openReciterPicker);
+  el('prevJuz').addEventListener('click', () => goJuz(-1));
+  el('nextJuz').addEventListener('click', () => goJuz(1));
+  el('jumpForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    goJump(el('jumpType').value, el('jumpNum').value);
+    el('jumpNum').value = '';
+    el('jumpNum').blur();
+  });
   el('prevPage').addEventListener('click', () => turnPage(-1));
   el('nextPage').addEventListener('click', () => turnPage(1));
   el('pageRetry').addEventListener('click', () => mushaf && mushaf.render(state.page));
@@ -856,6 +869,43 @@ function bindChrome() {
       turnPage(dx > 0 ? -1 : 1);
     }
   }, { passive: true });
+}
+
+function currentJuz() {
+  if (!data.ayahJuz) return 1;
+  const idx = state.ayah != null ? state.ayah : data.pageFirstAyah[state.page];
+  return data.ayahJuz[idx] || 1;
+}
+
+function goJuz(delta) {
+  if (!data.juzs) return;
+  const cur = currentJuz();
+  const target = Math.min(30, Math.max(1, cur + delta));
+  if (target === cur) return;
+  const j = data.juzs[target - 1];
+  state.follow = false;
+  goToAyah(j.first, { play: player.playing });
+  toast(`الجزء ${toAr(target)} — صفحة ${toAr(j.page)}`);
+}
+
+function goJump(type, value) {
+  if (!data.pages) return;
+  const n = Number(value);
+  if (!n || n < 1) { toast('اكتب رقمًا صحيحًا'); return; }
+  if (type === 'juz') {
+    if (n > 30) { toast('عدد الأجزاء ٣٠'); return; }
+    const j = data.juzs[n - 1];
+    state.follow = false;
+    goToAyah(j.first, { play: player.playing });
+    toast(`الجزء ${toAr(n)} — صفحة ${toAr(j.page)}`);
+  } else {
+    if (n > 604) { toast('عدد الصفحات ٦٠٤'); return; }
+    state.follow = false;
+    mushaf.render(n).then(() => {
+      const first = data.pageFirstAyah[n];
+      if (first != null) { state.ayah = first; mushaf.highlight(first); updateMeta(); updateNow(); persist(); }
+    });
+  }
 }
 
 function turnPage(dir) {

@@ -114,14 +114,28 @@
       <div class="mushaf-meta" id="mushafMeta" aria-live="polite">
         <span class="meta-surah" id="metaSurah">—</span>
         <span class="meta-dot" aria-hidden="true">•</span>
-        <span class="meta-item">صفحة <b id="metaPage">١</b></span>
+        <button class="meta-item meta-btn" type="button" data-open="pages" title="انتقل إلى صفحة">صفحة <b id="metaPage">١</b></button>
         <span class="meta-dot" aria-hidden="true">•</span>
-        <span class="meta-item">الجزء <b id="metaJuz">١</b></span>
+        <button class="meta-item meta-btn" type="button" data-open="juzs" title="انتقل إلى جزء">الجزء <b id="metaJuz">١</b></button>
         <span class="meta-dot" aria-hidden="true">•</span>
         <span class="meta-item" id="metaHizb">الحزب ١</span>
       </div>
 
       <div class="mushaf-bar-left">
+        <button class="icon-btn juz-step" type="button" id="prevJuz" aria-label="الجزء السابق" title="الجزء السابق">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 6l-5 6 5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6l-5 6 5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn juz-step" type="button" id="nextJuz" aria-label="الجزء التالي" title="الجزء التالي">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M13 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <form class="jump-form" id="jumpForm" autocomplete="off">
+          <select id="jumpType" aria-label="نوع الانتقال">
+            <option value="page">صفحة</option>
+            <option value="juz">جزء</option>
+          </select>
+          <input id="jumpNum" type="number" min="1" inputmode="numeric" placeholder="رقم" aria-label="رقم الصفحة أو الجزء">
+          <button type="submit" class="jump-go">انتقال</button>
+        </form>
         <button class="icon-btn" type="button" data-open="surahs" aria-label="السور" title="السور">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>

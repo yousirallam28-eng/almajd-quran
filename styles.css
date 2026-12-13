@@ -904,3 +904,68 @@ body { overflow-x: hidden; }
   .mushaf-meta { font-size: .78rem; padding: 4px 10px; gap: 6px; }
   .mushaf-paper { padding: 14px 10px 8px; }
 }
+
+
+/* ---------- شريط الانتقال: الجزء والصفحة ---------- */
+.meta-btn {
+  appearance: none;
+  border: 1px solid rgba(201, 162, 39, .45);
+  background: rgba(201, 162, 39, .1);
+  font: inherit;
+  color: inherit;
+  padding: 2px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background .15s, border-color .15s;
+}
+.meta-btn:hover { background: rgba(201, 162, 39, .22); border-color: rgba(201, 162, 39, .7); }
+.meta-btn::after { content: "▾"; font-size: .62rem; opacity: .6; margin-inline-start: 1px; }
+.meta-btn b { color: var(--green-800); }
+
+.juz-step { color: var(--green-800); }
+.juz-step:disabled { opacity: .3; cursor: default; }
+
+.jump-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 4px 3px 8px;
+}
+.jump-form select,
+.jump-form input {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: .82rem;
+  color: var(--green-800);
+  outline: none;
+}
+.jump-form input { width: 52px; text-align: center; -moz-appearance: textfield; }
+.jump-form input::-webkit-outer-spin-button,
+.jump-form input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.jump-go {
+  border: 0;
+  border-radius: 999px;
+  background: var(--green-800);
+  color: var(--gold-200);
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.jump-go:hover { background: var(--green-700); }
+
+@media (max-width: 860px) {
+  .mushaf-bar { row-gap: 6px; }
+  .mushaf-bar-left { width: 100%; justify-content: space-between; margin-inline-start: 0; }
+  .jump-form { flex: 1; justify-content: center; }
+  .jump-form input { width: 44px; }
+  .meta-btn { padding: 2px 4px; }
+}
