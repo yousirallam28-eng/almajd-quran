@@ -60,7 +60,24 @@
     "style": "تلاوة مجودة",
     "base": "https://everyayah.com/data/Mustafa_Ismail_48kbps/",
     "photo": "assets/reciters/mustafa.jpg",
-    "surahs": [[1, 2], [46, 73], [75, 77], [79, 114]],
+    "surahs": [
+      [
+        1,
+        2
+      ],
+      [
+        46,
+        73
+      ],
+      [
+        75,
+        77
+      ],
+      [
+        79,
+        114
+      ]
+    ],
     "badge": "٦٩ سورة"
   },
   {
@@ -70,6 +87,65 @@
     "style": "تلاوة مرتلة",
     "base": "https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/",
     "photo": "assets/reciters/yasser.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "shatri",
+    "name": "الشيخ أبو بكر الشاطري",
+    "short": "الشاطري",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Abu_Bakr_Ash-Shaatree_128kbps/",
+    "surahs": "all"
+  },
+  {
+    "id": "ghamdi",
+    "name": "الشيخ سعد الغامدي",
+    "short": "الغامدي",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Ghamadi_40kbps/",
+    "photo": "assets/reciters/ghamdi.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "shuraim",
+    "name": "الشيخ سعود الشريم",
+    "short": "الشريم",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Saood_ash-Shuraym_128kbps/",
+    "photo": "assets/reciters/shuraim.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "hudhaify",
+    "name": "الشيخ علي الحذيفي",
+    "short": "الحذيفي",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Hudhaify_128kbps/",
+    "surahs": "all"
+  },
+  {
+    "id": "ayyoub",
+    "name": "الشيخ محمد أيوب",
+    "short": "محمد أيوب",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Muhammad_Ayyoub_128kbps/",
+    "surahs": "all"
+  },
+  {
+    "id": "qatami",
+    "name": "الشيخ ناصر القطامي",
+    "short": "القطامي",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Nasser_Alqatami_128kbps/",
+    "photo": "assets/reciters/qatami.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "rifai",
+    "name": "الشيخ هاني الرفاعي",
+    "short": "الرفاعي",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Hani_Rifai_192kbps/",
     "surahs": "all"
   }
 ]

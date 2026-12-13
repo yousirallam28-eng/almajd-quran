@@ -38,5 +38,20 @@
   "file": "File:Yasser Al-Dosari.jpg",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File%3AYasser_Al-Dosari.jpg"
+ },
+ "ghamdi": {
+  "file": "File:Saad al Ghamdi.jpg",
+  "license": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Saad_al_Ghamdi.jpg"
+ },
+ "qatami": {
+  "file": "File:صورة شخصية لناصر القطامي.jpg",
+  "license": "Wikimedia Commons",
+  "page": "https://ar.wikipedia.org/wiki/ناصر_القطامي"
+ },
+ "shuraim": {
+  "file": "File:The IMAM of Holy Mosque in Makka Al Mukarramah, Saudi Arabia, Sheikh Dr. Saud Bin Ibrahem Al Shuraim.jpg",
+  "license": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:The_IMAM_of_Holy_Mosque_in_Makka_Al_Mukarramah,_Saudi_Arabia,_Sheikh_Dr._Saud_Bin_Ibrahem_Al_Shuraim.jpg"
  }
 }
