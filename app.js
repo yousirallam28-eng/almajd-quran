@@ -193,6 +193,13 @@ function renderReciters() {
   els.empty.hidden = list.length > 0;
 }
 
+
+/* حرف المونوجرام: أول حرف بعد «ال» التعريف */
+function monogramOf(r) {
+  const base = (r.short || r.name || 'ق').replace(/^ال/, '').trim();
+  return base.slice(0, 1) || 'ق';
+}
+
 function reciterCard(r) {
   const card = document.createElement('article');
   card.className = 'reciter-card';
@@ -209,11 +216,13 @@ function reciterCard(r) {
     img.loading = 'lazy';
     img.addEventListener('error', () => {
       img.remove();
-      photo.insertAdjacentHTML('afterbegin', `<span class="reciter-initials">${r.short.slice(0, 1)}</span>`);
+      photo.classList.add('is-mono');
+      photo.insertAdjacentHTML('afterbegin', `<span class="reciter-initials"><span class="initials-ring">${monogramOf(r)}</span></span>`);
     });
     photo.appendChild(img);
   } else {
-    photo.innerHTML = `<span class="reciter-initials">${r.short.slice(0, 1)}</span>`;
+    photo.classList.add('is-mono');
+    photo.innerHTML = `<span class="reciter-initials"><span class="initials-ring">${monogramOf(r)}</span></span>`;
   }
   if (r.badge) {
     const badge = document.createElement('span');
