@@ -124,7 +124,7 @@ a { color: inherit; text-decoration: none; }
 .nav-link:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 .nav-link.is-active { background: rgba(201, 162, 39, .18); color: var(--gold-200); }
 
-.nav-toggle { display: none; color: var(--cream); }
+.icon-btn.nav-toggle { display: none; color: var(--gold-200); }
 .icon-btn {
   appearance: none;
   border: 1px solid transparent;
@@ -798,7 +798,7 @@ input[type="range"]::-moz-range-thumb {
 /* ---------- الاستجابة ---------- */
 @media (max-width: 860px) {
   :root { --player-h: 150px; }
-  .nav-toggle { display: grid; margin-inline-start: auto; }
+  .icon-btn.nav-toggle { display: grid; margin-inline-start: auto; color: var(--gold-200); }
   .main-nav {
     position: absolute;
     inset-inline: 0; top: 100%;

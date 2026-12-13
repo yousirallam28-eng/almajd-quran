@@ -246,17 +246,31 @@ export class Mushaf {
       return maxX - minX;
     };
 
+    const headers = lines.filter((l) => l.classList.contains('line-surah-name'));
+    const bodyLines = lines.filter((l) => !l.classList.contains('line-surah-name'));
+
     let size = Math.max(12, (innerW / 19) * this.scale);
     this.pageEl.style.fontSize = `${size}px`;
 
     for (let pass = 0; pass < 3; pass++) {
       let widest = 0;
-      for (const l of lines) widest = Math.max(widest, extent(l));
+      for (const l of bodyLines) widest = Math.max(widest, extent(l));
       if (!widest) break;
       const ratio = innerW / widest;
       if (Math.abs(ratio - 1) < 0.01) break;
       size = Math.max(11, Math.min(size * ratio, size * 2.2));
       this.pageEl.style.fontSize = `${size}px`;
+    }
+
+    // اسم السورة: اجعله بعرض الصفحة تقريبًا
+    for (const h of headers) {
+      h.style.fontSize = '100px';
+      const w = h.scrollWidth || h.getBoundingClientRect().width;
+      if (w > 0) {
+        const target = Math.min(innerW * 0.92, 100 * (innerW * 0.92) / w);
+        h.style.fontSize = `${Math.max(14, (100 * innerW * 0.92) / w)}px`;
+        void target;
+      }
     }
   }
 
