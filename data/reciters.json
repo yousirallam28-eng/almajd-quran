@@ -1,0 +1,75 @@
+[
+  {
+    "id": "sudais",
+    "name": "الشيخ عبد الرحمن السديس",
+    "short": "السديس",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps/",
+    "photo": "assets/reciters/sudais.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "maher",
+    "name": "الشيخ ماهر المعيقلي",
+    "short": "المعيقلي",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/MaherAlMuaiqly128kbps/",
+    "photo": "assets/reciters/maher.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "alafasy",
+    "name": "الشيخ مشاري راشد العفاسي",
+    "short": "العفاسي",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Alafasy_128kbps/",
+    "photo": "assets/reciters/alafasy.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "husary",
+    "name": "الشيخ محمود خليل الحصري",
+    "short": "الحصري",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Husary_128kbps/",
+    "photo": "assets/reciters/husary.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "minshawi",
+    "name": "الشيخ محمد صديق المنشاوي",
+    "short": "المنشاوي",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Minshawy_Murattal_128kbps/",
+    "photo": "assets/reciters/minshawi.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "abdulbasit",
+    "name": "الشيخ عبد الباسط عبد الصمد",
+    "short": "عبد الباسط",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/",
+    "photo": "assets/reciters/abdulbasit.jpg",
+    "surahs": "all"
+  },
+  {
+    "id": "mustafa",
+    "name": "الشيخ مصطفى إسماعيل",
+    "short": "مصطفى إسماعيل",
+    "style": "تلاوة مجودة",
+    "base": "https://everyayah.com/data/Mustafa_Ismail_48kbps/",
+    "photo": "assets/reciters/mustafa.jpg",
+    "surahs": [[1, 2], [46, 73], [75, 77], [79, 114]],
+    "badge": "٦٩ سورة"
+  },
+  {
+    "id": "yasser",
+    "name": "الشيخ ياسر الدوسري",
+    "short": "ياسر الدوسري",
+    "style": "تلاوة مرتلة",
+    "base": "https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/",
+    "photo": "assets/reciters/yasser.jpg",
+    "surahs": "all"
+  }
+]
