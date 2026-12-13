@@ -10,10 +10,10 @@ const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 const toAr = (n) => String(n).replace(/\d/g, (d) => AR[+d]);
 const pad3 = (n) => String(n).padStart(3, '0');
 const fmtTime = (sec) => {
-  if (!sec || !isFinite(sec)) return '٠:٠٠';
+  if (!sec || !isFinite(sec)) return '0:00';
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60);
-  return toAr(`${m}:${String(s).padStart(2, '0')}`);
+  return `${m}:${String(s).padStart(2, '0')}`;
 };
 
 const store = {

@@ -609,7 +609,7 @@ body.theme-dark .reciter-chip-label { color: rgba(239, 230, 208, .65); }
   font-size: .72rem; color: var(--gold-200);
 }
 .player-progress input[type="range"] { flex: 1; }
-.time { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
+.time { min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; font-size: .74rem; letter-spacing: .2px; }
 
 .player-main {
   max-width: 1000px; margin: 0 auto;
